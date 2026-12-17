@@ -1,17 +1,17 @@
 # Agent Portfolio · 会员增长智能体工程
 
-六个独立的 Agent 项目，领域取自服装 / 内衣会员运营，数据全部是合成的。每个仓库都能离线跑，也都在 GitHub Actions 上跑测试和合规检查。
+六个独立的 Agent 项目，领域取自服装 / 内衣会员运营，数据全部是合成的。每个仓库都能离线跑，也都在 GitHub Actions 上跑 lint、测试和合规检查；带评测脚本的仓库同时跑评测。
 
 ## 仓库
 
 | 仓库 | 做什么 | 主要实现 | 测试 |
 |---|---|---|---|
-| [membergraph](https://github.com/Lilim-ing/membergraph) | 会员增长多智能体工作台 | 版本化黑板 / 证据账本 / Critic 打回 / 预算降级 / trace 回放 | 44 tests · eval 6/6 |
-| [metricguard](https://github.com/Lilim-ing/metricguard) | 指标口径校验和问数网关 | 语义层 YAML / sqlglot AST 策略 / 口径弱核对 / PII 拦截 / 审计 | 40 tests · eval 40/40 |
-| [agent-evalkit](https://github.com/Lilim-ing/agent-evalkit) | Agent 评测与回归工具包 | trace 断言 / bootstrap 置信区间 / flaky 检测 / judge κ 校准 | 18 tests · 负向对照 3/3 |
-| [uplift-copilot](https://github.com/Lilim-ing/uplift-copilot) | 增量建模和预算分配 | T-learner / transformed outcome / Qini / 预算约束选人 | 15 tests · 差异不显著 |
-| [fitwise](https://github.com/Lilim-ing/fitwise) | 内衣尺码和穿着知识助手 | 确定性尺码计算 / 引用式检索 / 默认拒答 | 22 tests |
-| [mcp-member-ops](https://github.com/Lilim-ing/mcp-member-ops) | 会员运营 MCP 服务 | 手写 JSON-RPC / 能力级 RBAC / 返回字段脱敏 / 审计 | 18 tests |
+| [membergraph](https://github.com/Lilim-ing/membergraph) | 会员增长多智能体工作台 | 版本化黑板 / 证据账本 / Critic 打回 / 预算降级 / trace 回放 | 47 tests · eval 6/6 |
+| [metricguard](https://github.com/Lilim-ing/metricguard) | 指标口径校验和问数网关 | 语义层 YAML / sqlglot AST 策略 / 口径弱核对 / PII 拦截 / 审计 | 41 tests · eval 40/40 |
+| [agent-evalkit](https://github.com/Lilim-ing/agent-evalkit) | Agent 评测与回归工具包 | trace 断言 / bootstrap 置信区间 / flaky 检测 / judge κ 校准 | 20 tests · 负向对照 3/3 |
+| [uplift-copilot](https://github.com/Lilim-ing/uplift-copilot) | 增量建模和预算分配 | T-learner / transformed outcome / Qini / 预算约束选人 | 17 tests · 差异不显著 |
+| [fitwise](https://github.com/Lilim-ing/fitwise) | 内衣尺码和穿着知识助手 | 确定性尺码计算 / 引用式检索 / 默认拒答 | 24 tests |
+| [mcp-member-ops](https://github.com/Lilim-ing/mcp-member-ops) | 会员运营 MCP 服务 | 手写 JSON-RPC / 能力级 RBAC / 返回字段脱敏 / 审计 | 19 tests |
 
 ```mermaid
 flowchart LR
@@ -55,13 +55,13 @@ membergraph 负责编排，取数走 metricguard；mcp-member-ops 也复用 metr
 
 | 仓库 | 测试 | 合规 | 评测 | GitHub Actions |
 |---|---|---|---|---|
-| membergraph | 44 passed | PASS | 6/6 | success |
-| metricguard | 40 passed | PASS | 40/40（对抗 10/10，误拒 0） | success |
-| agent-evalkit | 18 passed | PASS | 主套件 100%；负向对照 3/3 | success |
-| uplift-copilot | 15 passed | PASS | — | success |
-| fitwise | 22 passed | PASS | — | success |
-| mcp-member-ops | 18 passed | PASS | — | success |
-| 合计 | 157 passed | 6/6 PASS | — | 6/6 success |
+| membergraph | 47 passed | PASS | 6/6 | success |
+| metricguard | 41 passed | PASS | 40/40（对抗 10/10，误拒 0） | success |
+| agent-evalkit | 20 passed | PASS | 主套件 100%；负向对照 3/3 | success |
+| uplift-copilot | 17 passed | PASS | — | success |
+| fitwise | 24 passed | PASS | — | success |
+| mcp-member-ops | 19 passed | PASS | — | success |
+| 合计 | 168 passed | 6/6 PASS | — | 6/6 success |
 
 数字来自本地全量验收和各仓库的 GitHub Actions 运行。
 
